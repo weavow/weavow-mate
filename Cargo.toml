@@ -1,0 +1,91 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wa-core",
+    "crates/wa-storage",
+    "crates/wa-json",
+    "crates/wa-devtools",
+    "crates/wa-ssh",
+    "crates/wa-db",
+    "crates/wa-redis",
+    "crates/wa-es",
+    "crates/wa-kafka",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Weavow Team"]
+
+[workspace.dependencies]
+wa-core = { path = "crates/wa-core" }
+wa-storage = { path = "crates/wa-storage" }
+wa-json = { path = "crates/wa-json" }
+wa-devtools = { path = "crates/wa-devtools" }
+wa-ssh = { path = "crates/wa-ssh" }
+wa-db = { path = "crates/wa-db" }
+wa-redis = { path = "crates/wa-redis" }
+wa-es = { path = "crates/wa-es" }
+wa-kafka = { path = "crates/wa-kafka" }
+
+async-trait = "0.1"
+base64 = "0.23"
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+futures-util = "0.3"
+hmac = "0.13"
+kafka-protocol = { version = "0.19", default-features = false, features = ["client", "broker", "gzip", "snappy", "lz4", "zstd"] }
+keyring = { version = "3", features = ["apple-native"] }
+mysql_async = { version = "0.37", default-features = false, features = ["default-rustls-ring"] }
+parking_lot = "0.12"
+pbkdf2 = "0.13"
+redis = { version = "1.2", features = ["tokio-rustls-comp", "tls-rustls-insecure", "tls-rustls-webpki-roots"] }
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "charset", "http2", "json", "gzip"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+russh = { version = "0.63", default-features = false, features = ["flate2", "ring", "rsa"] }
+russh-sftp = "4.0"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2.2"
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-serde_json-1", "with-uuid-1"] }
+tokio-postgres-rustls = { version = "0.14", features = ["ring", "webpki-roots"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+ulid = "1"
+uuid = { version = "1", features = ["v4", "v7"] }
+webpki-roots = "1"
+zeroize = { version = "1", features = ["derive"] }
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "warn"
+unimplemented = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+codegen-units = 16
+debug = false
+lto = "thin"
+opt-level = "s"
+strip = true

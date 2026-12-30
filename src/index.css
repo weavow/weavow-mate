@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --wa-bg: #f6f7f9;
+  --wa-surface: #ffffff;
+  --wa-surface-muted: #eef0f4;
+  --wa-rail: #e9ecf1;
+  --wa-border: #d8dde6;
+  --wa-text: #111827;
+  --wa-text-muted: #5b6475;
+  --wa-accent: #2563eb;
+  --wa-accent-soft: #dbeafe;
+  --wa-font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --wa-bg: #12151c;
+  --wa-surface: #181c26;
+  --wa-surface-muted: #202634;
+  --wa-rail: #0f1218;
+  --wa-border: #2a3142;
+  --wa-text: #edf1f7;
+  --wa-text-muted: #939eb2;
+  --wa-accent: #3b82f6;
+  --wa-accent-soft: rgba(59, 130, 246, 0.18);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--wa-bg);
+  color: var(--wa-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--wa-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 细粒度桌面端滚动条样式 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 138, 158, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 138, 158, 0.55);
+}

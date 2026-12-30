@@ -1,0 +1,36 @@
+# Build & bundle outputs
+/target/
+/dist/
+/src-tauri/target/
+
+# Dependencies
+node_modules/
+
+# Logs & local runtime files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+*.db
+*.db-wal
+*.db-shm
+*.weavow.part
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# macOS & OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors & IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~

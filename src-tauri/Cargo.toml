@@ -1,0 +1,41 @@
+[package]
+name = "weavow-mate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Weavow Mate - macOS 开发者一站式桌面工具集"
+
+[lib]
+name = "weavow_mate_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+base64.workspace = true
+chrono.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+wa-core.workspace = true
+wa-db.workspace = true
+wa-devtools.workspace = true
+wa-es.workspace = true
+wa-json.workspace = true
+wa-kafka.workspace = true
+wa-redis.workspace = true
+wa-ssh.workspace = true
+wa-storage.workspace = true
